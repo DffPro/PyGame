@@ -20,7 +20,7 @@ class GameView:
         self._dino_image = self._load('Dino.jpg', DINO_SIZE)
         self._ground_image = self._load('ground.png', (WIDTH, GROUND_HEIGHT))
         self._cactus_source = self._load('Cactus.jpg')
-        self._cactus_cache = {}       # картинки кактусов по размерам
+        self._cactus_cache = {}       
 
     def draw(self, model):
         self._screen.fill(WHITE)
@@ -71,7 +71,7 @@ class GameView:
                         self._small_font, GRAY, x=20)
 
     def _draw_menu(self, model):
-        self._draw_text('Dino-Reverse', 150, self._big_font)
+        self._draw_text('Dino Reverse', 150, self._big_font)
         self._draw_text(f'Рекорд: {model.high_score}', 230, self._small_font)
         self._draw_text('SPACE - играть', 300, self._small_font)
         self._draw_text('ESC - выход', 340, self._small_font)
