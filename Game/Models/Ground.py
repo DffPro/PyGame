@@ -1,4 +1,4 @@
-from Models.game_object import GameObject
+from Models.Game_object import GameObject
 from Setting import GROUND_HEIGHT, GROUND_IMAGE_Y, WIDTH
 
 
