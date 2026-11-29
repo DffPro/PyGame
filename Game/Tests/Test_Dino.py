@@ -32,7 +32,7 @@ class TestDino(unittest.TestCase):
         for _ in range(10):
             self.dino.update()
             other.update()
-        self.dino.jump()               # второй прыжок в воздухе
+        self.dino.jump()               
         self.dino.update()
         other.update()
         self.assertEqual(self.dino.rect.bottom, other.rect.bottom)

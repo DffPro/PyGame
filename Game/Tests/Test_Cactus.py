@@ -7,7 +7,6 @@ from Setting import (SPEED_UP_EVERY, START_SPEED, STATE_GAME_OVER,
 
 
 def pass_cactus(model):
-    """Добавляет кактус за правым краем и обновляет игру."""
     cactus = Cactus(80)
     cactus.rect.left = WIDTH + 1
     model.add_cactus(cactus)
