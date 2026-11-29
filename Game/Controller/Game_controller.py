@@ -10,7 +10,7 @@ JUMP_KEYS = (pygame.K_SPACE, pygame.K_UP)
 
 
 class GameController:
-    """Связывает клавиши, модель и отрисовку."""
+    
 
     def __init__(self):
         pygame.init()
@@ -56,6 +56,5 @@ class GameController:
         previous_state = self._model.state
         self._model.update()
 
-        # Игра только что закончилась: сохраняем рекорд
         if previous_state == STATE_PLAYING and self._model.state == STATE_GAME_OVER:
             self._storage.save(self._model.high_score)

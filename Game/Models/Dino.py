@@ -1,38 +1,43 @@
-import pygame
-from Setting import FLOOR_Y, GRAVITY, JUMP_FORCE
+from Models.Game_object import GameObject
+from Setting import (DINO_SIZE, DINO_X, FLOOR_Y, GRAVITY,
+                      HITBOX_SHRINK, JUMP_FORCE)
 
 
-class Dino:
-    def __init__(self, image, x):
-        self.image = image
-        self.x = x
-        self.rect = self.image.get_rect()
+class Dino(GameObject):
+    def __init__(self):
+        super().__init__(*DINO_SIZE)
+        self._bottom = FLOOR_Y        
+        self._velocity_y = 0
+        self._on_ground = True
         self.reset()
 
-    def reset(self):
-        self.rect.centerx = self.x
-        self.rect.bottom = FLOOR_Y
-        self.velocity_y = 0
-        self.on_ground = True
-        self.score = 0
+    @property
+    def on_ground(self):
+        return self._on_ground
 
     @property
     def hitbox(self):
-        return self.rect.inflate(-40, -30)
+        return self.rect.inflate(*HITBOX_SHRINK)
+
+    def reset(self):
+        self.rect.centerx = DINO_X
+        self._bottom = FLOOR_Y
+        self.rect.bottom = FLOOR_Y
+        self._velocity_y = 0
+        self._on_ground = True
 
     def jump(self):
-        if self.on_ground:
-            self.velocity_y = JUMP_FORCE
-            self.on_ground = False
+        if self._on_ground:
+            self._velocity_y = JUMP_FORCE
+            self._on_ground = False
 
-    def update(self):
-        self.velocity_y += GRAVITY
-        self.rect.y += self.velocity_y
+    def update(self, speed=0):
+        self._velocity_y += GRAVITY
+        self._bottom += self._velocity_y
 
-        if self.rect.bottom >= FLOOR_Y:
-            self.rect.bottom = FLOOR_Y
-            self.velocity_y = 0
-            self.on_ground = True
+        if self._bottom >= FLOOR_Y:    
+            self._bottom = FLOOR_Y
+            self._velocity_y = 0
+            self._on_ground = True
 
-    def draw(self, screen):
-        screen.blit(self.image, self.rect)
+        self.rect.bottom = round(self._bottom)

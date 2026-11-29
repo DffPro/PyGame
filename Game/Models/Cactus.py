@@ -10,7 +10,7 @@ class Cactus(GameObject):
         self.rect.bottom = FLOOR_Y
 
     def update(self, speed):
-        self.rect.x += speed          
+        self.rect.x += speed         
 
     def is_off_screen(self):
         return self.rect.left > WIDTH
