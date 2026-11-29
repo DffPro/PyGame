@@ -1,10 +1,10 @@
 import pygame
 
-from models.game_model import GameModel
-from settings import (FPS, HEIGHT, SAVE_FILE, STATE_GAME_OVER,
+from Models.Game_Model import GameModel
+from Setting import (FPS, HEIGHT, SAVE_FILE, STATE_GAME_OVER,
                       STATE_PLAYING, TITLE, WIDTH)
-from storage import ScoreStorage
-from views.game_view import GameView
+from Storage import ScoreStorage
+from View.Game_view import GameView
 
 JUMP_KEYS = (pygame.K_SPACE, pygame.K_UP)
 
